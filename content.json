@@ -1,0 +1,253 @@
+{
+  "sections": [
+    {
+      "id": "social-pyramid",
+      "title": "Social Pyramid Structure",
+      "image": "images/IMG_3169.jpg",
+      "items": [
+        { "text": "Social Pyramid Structure", "audioId": "social-pyramid-title" },
+        { "text": "Egyptian society was shaped like a Pyramid.", "audioId": "social-pyramid-shape" },
+        { "text": "Higher up means more wealth and power.", "audioId": "social-pyramid-higher" }
+      ]
+    },
+    {
+      "id": "gods",
+      "title": "Gods",
+      "image": "images/IMG_3171.jpg",
+      "items": [
+        { "text": "Egyptians believed that the Gods controlled the universe.", "audioId": "gods-belief" },
+        { "text": "Gods:", "audioId": "gods-heading" },
+        { "text": "Ra", "audioId": "gods-ra" },
+        { "text": "Osiris", "audioId": "gods-osiris" },
+        { "text": "Isis", "audioId": "gods-isis" },
+        { "text": "Gods Could:", "audioId": "gods-could-heading" },
+        { "text": "Control the Nile River", "audioId": "gods-nile" },
+        { "text": "Cause famine", "audioId": "gods-famine" },
+        { "text": "Bring death", "audioId": "gods-death" },
+        { "text": "The Egyptians tried to keep the Gods happy.", "audioId": "gods-happy" }
+      ]
+    },
+    {
+      "id": "pharaohs",
+      "title": "Pharaohs",
+      "image": "images/IMG_3172.jpg",
+      "items": [
+        { "text": "Pharaohs", "audioId": "pharaohs-title" },
+        { "text": "Pharaohs were believed to be Gods in human form.", "audioId": "pharaohs-gods-form" },
+        { "text": "After death, pharaohs were buried in pyramids with items needed for the afterlife.", "audioId": "pharaohs-burial" },
+        { "text": "Pharaoh Responsibilities:", "audioId": "pharaohs-responsibilities-heading" },
+        { "text": "Protect Egypt from invasions", "audioId": "pharaohs-protect" },
+        { "text": "Lead the military", "audioId": "pharaohs-military" },
+        { "text": "Make laws", "audioId": "pharaohs-laws" },
+        { "text": "Collected taxes", "audioId": "pharaohs-taxes" },
+        { "text": "Stored grain to prepare for famine.", "audioId": "pharaohs-grain" }
+      ]
+    },
+    {
+      "id": "government-officials",
+      "title": "Government Officials (Chain of Command)",
+      "image": "images/IMG_3173.jpg",
+      "items": [
+        { "text": "Government Officials (Chain of Command)", "audioId": "gov-title" },
+        { "text": "Vizier (Chief Minister): Helped the Pharaoh run the government.", "audioId": "gov-vizier" },
+        { "text": "Scribes: Could read and write (a rare skill). Kept records and helped manage the kingdom.", "audioId": "gov-scribes" },
+        { "text": "Nobles: Held government positions. Gained wealth from gifts paid to the pharaoh.", "audioId": "gov-nobles" },
+        { "text": "Priests: Responsible for pleasing the Gods.", "audioId": "gov-priests" },
+        { "text": "Higher up means more wealth and power.", "audioId": "gov-higher" }
+      ]
+    },
+    {
+      "id": "soldiers",
+      "title": "Soldiers",
+      "image": "images/IMG_3174.jpg",
+      "items": [
+        { "text": "Soldiers", "audioId": "soldiers-title" },
+        { "text": "Soldiers fought in war.", "audioId": "soldiers-war" },
+        { "text": "During peacetime:", "audioId": "soldiers-peacetime-heading" },
+        { "text": "Supervised building projects (pyramids and palaces)", "audioId": "soldiers-building" },
+        { "text": "Oversaw peasants and slaves", "audioId": "soldiers-oversaw" }
+      ]
+    },
+    {
+      "id": "middle-class",
+      "title": "Middle Class",
+      "image": "images/IMG_3175.jpg",
+      "items": [
+        { "text": "Middle Class", "audioId": "middle-class-title" },
+        { "text": "Skilled Workers:", "audioId": "middle-class-skilled-heading" },
+        { "text": "Physicians", "audioId": "middle-class-physicians" },
+        { "text": "Craftspersons", "audioId": "middle-class-craftspersons" },
+        { "text": "Goods Made: Jewelry, Pottery, Papyrus, Tools", "audioId": "middle-class-goods" },
+        { "text": "Merchants and storekeepers sold these goods.", "audioId": "middle-class-merchants" }
+      ]
+    },
+    {
+      "id": "bottom-pyramid",
+      "title": "Bottom of the Social Pyramid",
+      "image": "images/IMG_3176.jpg",
+      "items": [
+        { "text": "Bottom of the Social Pyramid", "audioId": "bottom-pyramid-title" },
+        { "text": "Slaves (often prisoners of war)", "audioId": "bottom-slaves" },
+        { "text": "Unskilled workers", "audioId": "bottom-unskilled" },
+        { "text": "Farmers", "audioId": "bottom-farmers-title" },
+        { "text": "Grew crops and raised animals", "audioId": "bottom-farmers-crops" },
+        { "text": "Built monuments", "audioId": "bottom-farmers-monuments" },
+        { "text": "Paid up to 60% of their harvest in taxes", "audioId": "bottom-farmers-taxes" }
+      ]
+    },
+    {
+      "id": "female-rulers",
+      "title": "Female Rulers",
+      "image": "images/IMG_3177.jpg",
+      "items": [
+        { "text": "Female Rulers", "audioId": "female-rulers-title" },
+        { "text": "Women could rule Egypt, such as:", "audioId": "female-rulers-intro" },
+        { "text": "Cleopatra", "audioId": "female-cleopatra" },
+        { "text": "Hatshepsut", "audioId": "female-hatshepsut" },
+        { "text": "Hatshepsut claimed to be the daughter of Amun.", "audioId": "female-hatshepsut-amun" }
+      ]
+    },
+    {
+      "id": "rights-of-women",
+      "title": "Rights of Women in Ancient Egypt",
+      "image": "images/IMG_3178.jpg",
+      "items": [
+        { "text": "Rights of Women", "audioId": "rights-women-title" },
+        { "text": "Women could: Own and sell property", "audioId": "rights-property" },
+        { "text": "Run businesses", "audioId": "rights-businesses" },
+        { "text": "Serve as a witness in court", "audioId": "rights-court" },
+        { "text": "Divorce and remarry", "audioId": "rights-divorce" },
+        { "text": "Be in public with men", "audioId": "rights-public" },
+        { "text": "Women were entitled to one-third of their husband's property.", "audioId": "rights-one-third" },
+        { "text": "Considered to be among the most liberated women of their time.", "audioId": "rights-liberated" }
+      ]
+    },
+    {
+      "id": "social-structure",
+      "title": "Social Structure of Ancient Egypt",
+      "image": "images/IMG_3179.jpg",
+      "items": [
+        { "text": "Social Structure of Ancient Egypt", "audioId": "social-structure-title" },
+        { "text": "Pharaoh", "audioId": "tier-pharaoh" },
+        { "text": "Officials, Nobles, Priests", "audioId": "tier-officials" },
+        { "text": "Soldiers", "audioId": "tier-soldiers" },
+        { "text": "Scribes", "audioId": "tier-scribes" },
+        { "text": "Merchants", "audioId": "tier-merchants" },
+        { "text": "Craftsmen", "audioId": "tier-craftsmen" },
+        { "text": "Farmers and Slaves", "audioId": "tier-farmers-slaves" }
+      ]
+    }
+  ],
+  "tests": {
+    "multipleChoice": [
+      {
+        "question": "What were pharaohs believed to be?",
+        "audioId": "mc-pharaohs-belief",
+        "options": ["Ordinary humans", "Gods in human form", "Priests", "Soldiers"],
+        "correctIndex": 1
+      },
+      {
+        "question": "Who was responsible for pleasing the Gods?",
+        "audioId": "mc-pleasing-gods",
+        "options": ["Vizier", "Scribes", "Nobles", "Priests"],
+        "correctIndex": 3
+      },
+      {
+        "question": "What could the gods do?",
+        "audioId": "mc-gods-could",
+        "options": ["Build pyramids", "Control the Nile River", "Write hieroglyphics", "Rule as pharaoh"],
+        "correctIndex": 1
+      },
+      {
+        "question": "What percentage of their harvest did farmers pay in taxes?",
+        "audioId": "mc-farmers-taxes",
+        "options": ["10%", "30%", "60%", "80%"],
+        "correctIndex": 2
+      },
+      {
+        "question": "Who could read and write in ancient Egypt?",
+        "audioId": "mc-read-write",
+        "options": ["Farmers", "Slaves", "Scribes", "Soldiers"],
+        "correctIndex": 2
+      },
+      {
+        "question": "Where were pharaohs buried after death?",
+        "audioId": "mc-pharaohs-burial",
+        "options": ["In the Nile", "In pyramids", "In temples", "In the desert sand"],
+        "correctIndex": 1
+      },
+      {
+        "question": "Who helped the Pharaoh run the government?",
+        "audioId": "mc-vizier",
+        "options": ["Scribes", "Vizier", "Priests", "Soldiers"],
+        "correctIndex": 1
+      },
+      {
+        "question": "What did soldiers do during peacetime?",
+        "audioId": "mc-soldiers-peacetime",
+        "options": ["Fight in war", "Supervised building projects", "Collect taxes", "Plead with the gods"],
+        "correctIndex": 1
+      }
+    ],
+    "matching": [
+      {
+        "leftItems": [
+          { "text": "Vizier", "audioId": "match-vizier" },
+          { "text": "Scribes", "audioId": "match-scribes" },
+          { "text": "Priests", "audioId": "match-priests" },
+          { "text": "Slaves", "audioId": "match-slaves" },
+          { "text": "Farmers", "audioId": "match-farmers" }
+        ],
+        "rightItems": [
+          { "text": "Helped the Pharaoh run the government", "audioId": "match-desc-vizier" },
+          { "text": "Kept records and helped manage the kingdom", "audioId": "match-desc-scribes" },
+          { "text": "Responsible for pleasing the Gods", "audioId": "match-desc-priests" },
+          { "text": "Often prisoners of war", "audioId": "match-desc-slaves" },
+          { "text": "Paid up to 60% of harvest in taxes", "audioId": "match-desc-farmers" }
+        ],
+        "pairs": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+      }
+    ],
+    "fillInTheBlank": [
+      {
+        "sentenceWithBlank": "Egyptian society was shaped like a ______.",
+        "answer": "Pyramid",
+        "audioId": "fill-pyramid"
+      },
+      {
+        "sentenceWithBlank": "Pharaohs were buried in ______ with items for the afterlife.",
+        "answer": "pyramids",
+        "audioId": "fill-pyramids-burial"
+      },
+      {
+        "sentenceWithBlank": "The ______ helped the Pharaoh run the government.",
+        "answer": "Vizier",
+        "audioId": "fill-vizier"
+      },
+      {
+        "sentenceWithBlank": "Women were entitled to ______ of their husband's property.",
+        "answer": "one-third",
+        "audioId": "fill-one-third"
+      },
+      {
+        "sentenceWithBlank": "Farmers paid up to ______% of their harvest in taxes.",
+        "answer": "60",
+        "audioId": "fill-sixty"
+      },
+      {
+        "sentenceWithBlank": "Slaves were often ______ of war.",
+        "answer": "prisoners",
+        "audioId": "fill-prisoners"
+      },
+      {
+        "sentenceWithBlank": "Higher up in the pyramid means more ______ and power.",
+        "answer": "wealth",
+        "audioId": "fill-wealth"
+      }
+    ]
+  },
+  "audioPhrases": [
+    { "audioId": "correct", "text": "Correct! Well done!" },
+    { "audioId": "try-again", "text": "Not quite. Try again!" }
+  ]
+}

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ancient Egypt for Kids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #f5efe6;
+      --sand-dark: #e2d9c8;
+      --gold: #b8860b;
+      --gold-soft: #d4a84b;
+      --nile: #1e4d6b;
+      --nile-light: #2a6b8f;
+      --dark: #2c2825;
+      --white: #fefdfb;
+      --correct: #2d7d4a;
+      --wrong: #b84343;
+      --shadow: 0 2px 16px rgba(44, 40, 37, 0.08);
+      --shadow-hover: 0 4px 24px rgba(44, 40, 37, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Lora', 'Georgia', serif;
+      background: var(--sand);
+      color: var(--dark);
+      margin: 0;
+      min-height: 100vh;
+      padding: 1rem;
+      line-height: 1.6;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--nile) 0%, var(--nile-light) 100%);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-weight: 600;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: 0.02em;
+    }
+    .mode-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      font-size: 0.95rem;
+      padding: 0.5rem 1.25rem;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mode-btn:hover { background: rgba(255,255,255,0.35); }
+    .mode-btn.active { background: var(--white); color: var(--nile); }
+    #learning-panel, #testing-panel { display: none; }
+    #learning-panel.visible, #testing-panel.visible { display: block; }
+    .section-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--white);
+      border: 1px solid var(--sand-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .section-btn:hover { border-color: var(--gold-soft); box-shadow: var(--shadow); }
+    .section-btn.active { background: var(--nile); color: var(--white); border-color: var(--nile); }
+    .section-content {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      border: 1px solid var(--sand-dark);
+    }
+    .section-content h2 {
+      color: var(--nile);
+      margin: 0 0 1rem 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--sand-dark);
+    }
+    .section-content .section-image {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 0 1.25rem 0;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sand-dark);
+      display: block;
+    }
+    .section-content .section-image[data-failed] {
+      display: none;
+    }
+    .speak {
+      display: block;
+      padding: 0.6rem 0;
+      margin: 0;
+      border-bottom: 1px solid var(--sand-dark);
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .speak:last-child { border-bottom: none; }
+    .speak:hover { color: var(--nile); padding-left: 0.5rem; }
+    .speak.playing { color: var(--nile); font-weight: 500; }
+    .learn-block { margin: 0; }
+    .learn-blocks .learn-block:first-child .speak { padding-top: 0; }
+    .test-type-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .test-type-btn {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid var(--sand-dark);
+      background: var(--white);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--dark);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .test-type-btn:hover { border-color: var(--gold-soft); }
+    .test-type-btn.active { background: var(--nile); color: var(--white); border-color: var(--nile); }
+    .test-area {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      border: 1px solid var(--sand-dark);
+    }
+    .mc-question {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .mc-question .speak {
+      display: inline;
+      border: none;
+      padding: 0;
+      border-bottom: 1px dashed var(--nile-light);
+    }
+    .mc-question .speak:hover { padding-left: 0; }
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .mc-option {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid var(--sand-dark);
+      background: var(--white);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .mc-option:hover { border-color: var(--nile-light); background: rgba(30, 77, 107, 0.06); }
+    .mc-option.correct { background: var(--correct); color: var(--white); border-color: var(--correct); }
+    .mc-option.wrong { background: var(--wrong); color: var(--white); border-color: var(--wrong); }
+    .mc-option.disabled { pointer-events: none; opacity: 0.8; }
+    .feedback { font-size: 1.2rem; font-weight: bold; margin: 0.75rem 0; padding: 0.5rem; border-radius: 8px; }
+    .feedback.correct { background: rgba(45, 125, 74, 0.2); color: var(--correct); }
+    .feedback.wrong { background: rgba(184, 67, 67, 0.2); color: var(--wrong); }
+    .next-btn, .submit-btn {
+      padding: 0.55rem 1.25rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--nile);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .next-btn:hover, .submit-btn:hover { background: var(--nile-light); }
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 600px) {
+      .matching-grid { grid-template-columns: 1fr; }
+    }
+    .match-column { display: flex; flex-direction: column; gap: 0.5rem; }
+    .match-column h3 { margin: 0 0 0.5rem 0; font-size: 1rem; color: var(--nile); }
+    .match-item {
+      padding: 0.6rem 0.75rem;
+      background: var(--sand);
+      border-radius: 8px;
+      border: 1px solid var(--sand-dark);
+    }
+    .match-item select { width: 100%; font-size: 0.95rem; padding: 0.4rem; font-family: inherit; border-radius: 6px; border: 1px solid var(--sand-dark); }
+    .match-item .speak {
+      display: inline;
+      border: none;
+      padding: 0;
+      border-bottom: 1px dashed var(--nile-light);
+    }
+    .match-item .speak:hover { padding-left: 0; }
+    .fill-sentence { font-size: 1.1rem; margin-bottom: 1rem; line-height: 1.5; }
+    .fill-sentence .speak {
+      display: inline;
+      border: none;
+      padding: 0;
+      border-bottom: 1px dashed var(--nile-light);
+    }
+    .fill-sentence .speak:hover { padding-left: 0; }
+    .fill-sentence .speak { display: inline-flex; }
+    .fill-input {
+      font-size: 1rem;
+      padding: 0.5rem 0.75rem;
+      width: 100%;
+      max-width: 280px;
+      border: 1px solid var(--sand-dark);
+      border-radius: 8px;
+      margin: 0.5rem 0;
+      font-family: inherit;
+    }
+    .fill-input:focus { outline: none; border-color: var(--nile-light); }
+    .fill-feedback { margin-top: 0.5rem; }
+    .test-nav { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .score-display { font-size: 1.1rem; color: var(--nile); font-weight: bold; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ancient Egypt for Kids</h1>
+      <div class="mode-toggle">
+        <button type="button" class="mode-btn active" data-mode="learning">Learning</button>
+        <button type="button" class="mode-btn" data-mode="testing">Testing</button>
+      </div>
+    </header>
+    <audio id="audio-el" preload="auto"></audio>
+
+    <div id="learning-panel" class="visible">
+      <div class="section-list" id="section-list"></div>
+      <div class="section-content" id="section-content">
+        <p style="color: var(--nile-light); margin: 0;">Choose a topic above to start learning. Click any line to hear it read aloud.</p>
+      </div>
+    </div>
+
+    <div id="testing-panel">
+      <div class="test-type-select">
+        <button type="button" class="test-type-btn" data-type="multipleChoice">Multiple Choice</button>
+        <button type="button" class="test-type-btn" data-type="matching">Matching</button>
+        <button type="button" class="test-type-btn" data-type="fillInTheBlank">Fill in the Blank</button>
+      </div>
+      <div class="test-area" id="test-area">
+        <p>Choose a test type above.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="tutorial-content">{"sections":[{"id":"social-pyramid","title":"Social Pyramid Structure","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza_-_20080716a.jpg?width=400","items":[{"text":"Social Pyramid Structure","audioId":"social-pyramid-title"},{"text":"Egyptian society was shaped like a Pyramid.","audioId":"social-pyramid-shape"},{"text":"Higher up means more wealth and power.","audioId":"social-pyramid-higher"}]},{"id":"gods","title":"Gods","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Triad_of_Osiris,_Isis,_and_Horus_MET_42.2.3_001.jpg?width=400","items":[{"text":"Egyptians believed that the Gods controlled the universe.","audioId":"gods-belief"},{"text":"Gods:","audioId":"gods-heading"},{"text":"Ra","audioId":"gods-ra"},{"text":"Osiris","audioId":"gods-osiris"},{"text":"Isis","audioId":"gods-isis"},{"text":"Gods Could:","audioId":"gods-could-heading"},{"text":"Control the Nile River","audioId":"gods-nile"},{"text":"Cause famine","audioId":"gods-famine"},{"text":"Bring death","audioId":"gods-death"},{"text":"The Egyptians tried to keep the Gods happy.","audioId":"gods-happy"}]},{"id":"pharaohs","title":"Pharaohs","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Death_mask_of_Tutankhamun_1.jpg?width=400","items":[{"text":"Pharaohs","audioId":"pharaohs-title"},{"text":"Pharaohs were believed to be Gods in human form.","audioId":"pharaohs-gods-form"},{"text":"After death, pharaohs were buried in pyramids with items needed for the afterlife.","audioId":"pharaohs-burial"},{"text":"Pharaoh Responsibilities:","audioId":"pharaohs-responsibilities-heading"},{"text":"Protect Egypt from invasions","audioId":"pharaohs-protect"},{"text":"Lead the military","audioId":"pharaohs-military"},{"text":"Make laws","audioId":"pharaohs-laws"},{"text":"Collected taxes","audioId":"pharaohs-taxes"},{"text":"Stored grain to prepare for famine.","audioId":"pharaohs-grain"}]},{"id":"government-officials","title":"Government Officials (Chain of Command)","image":"https://commons.wikimedia.org/wiki/Special:FilePath/The_Seated_Scribe.JPG?width=400","items":[{"text":"Government Officials (Chain of Command)","audioId":"gov-title"},{"text":"Vizier (Chief Minister): Helped the Pharaoh run the government.","audioId":"gov-vizier"},{"text":"Scribes: Could read and write (a rare skill). Kept records and helped manage the kingdom.","audioId":"gov-scribes"},{"text":"Nobles: Held government positions. Gained wealth from gifts paid to the pharaoh.","audioId":"gov-nobles"},{"text":"Priests: Responsible for pleasing the Gods.","audioId":"gov-priests"},{"text":"Higher up means more wealth and power.","audioId":"gov-higher"}]},{"id":"soldiers","title":"Soldiers","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Kadesh.jpg?width=400","items":[{"text":"Soldiers","audioId":"soldiers-title"},{"text":"Soldiers fought in war.","audioId":"soldiers-war"},{"text":"During peacetime:","audioId":"soldiers-peacetime-heading"},{"text":"Supervised building projects (pyramids and palaces)","audioId":"soldiers-building"},{"text":"Oversaw peasants and slaves","audioId":"soldiers-oversaw"}]},{"id":"middle-class","title":"Middle Class","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_-_Pectoral_Jewelry_-_Walters_571248.jpg?width=400","items":[{"text":"Middle Class","audioId":"middle-class-title"},{"text":"Skilled Workers:","audioId":"middle-class-skilled-heading"},{"text":"Physicians","audioId":"middle-class-physicians"},{"text":"Craftspersons","audioId":"middle-class-craftspersons"},{"text":"Goods Made: Jewelry, Pottery, Papyrus, Tools","audioId":"middle-class-goods"},{"text":"Merchants and storekeepers sold these goods.","audioId":"middle-class-merchants"}]},{"id":"bottom-pyramid","title":"Bottom of the Social Pyramid","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural_Scene_-_Tomb_of_Nakht_-_MET_15.5.19_EGDP013802.jpg?width=400","items":[{"text":"Bottom of the Social Pyramid","audioId":"bottom-pyramid-title"},{"text":"Slaves (often prisoners of war)","audioId":"bottom-slaves"},{"text":"Unskilled workers","audioId":"bottom-unskilled"},{"text":"Farmers","audioId":"bottom-farmers-title"},{"text":"Grew crops and raised animals","audioId":"bottom-farmers-crops"},{"text":"Built monuments","audioId":"bottom-farmers-monuments"},{"text":"Paid up to 60% of their harvest in taxes","audioId":"bottom-farmers-taxes"}]},{"id":"female-rulers","title":"Female Rulers","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Hatshepsut.jpg?width=400","items":[{"text":"Female Rulers","audioId":"female-rulers-title"},{"text":"Women could rule Egypt, such as:","audioId":"female-rulers-intro"},{"text":"Cleopatra","audioId":"female-cleopatra"},{"text":"Hatshepsut","audioId":"female-hatshepsut"},{"text":"Hatshepsut claimed to be the daughter of Amun.","audioId":"female-hatshepsut-amun"}]},{"id":"rights-of-women","title":"Rights of Women in Ancient Egypt","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Stela_of_Amenemhat_and_his_family_MET_07.228.19_EGDP012252.jpg?width=400","items":[{"text":"Rights of Women","audioId":"rights-women-title"},{"text":"Women could: Own and sell property","audioId":"rights-property"},{"text":"Run businesses","audioId":"rights-businesses"},{"text":"Serve as a witness in court","audioId":"rights-court"},{"text":"Divorce and remarry","audioId":"rights-divorce"},{"text":"Be in public with men","audioId":"rights-public"},{"text":"Women were entitled to one-third of their husband's property.","audioId":"rights-one-third"},{"text":"Considered to be among the most liberated women of their time.","audioId":"rights-liberated"}]},{"id":"social-structure","title":"Social Structure of Ancient Egypt","image":"https://commons.wikimedia.org/wiki/Special:FilePath/Social_Hierarchy.png?width=400","items":[{"text":"Social Structure of Ancient Egypt","audioId":"social-structure-title"},{"text":"Pharaoh","audioId":"tier-pharaoh"},{"text":"Officials, Nobles, Priests","audioId":"tier-officials"},{"text":"Soldiers","audioId":"tier-soldiers"},{"text":"Scribes","audioId":"tier-scribes"},{"text":"Merchants","audioId":"tier-merchants"},{"text":"Craftsmen","audioId":"tier-craftsmen"},{"text":"Farmers and Slaves","audioId":"tier-farmers-slaves"}]}],"tests":{"multipleChoice":[{"question":"What were pharaohs believed to be?","audioId":"mc-pharaohs-belief","options":["Ordinary humans","Gods in human form","Priests","Soldiers"],"correctIndex":1},{"question":"Who was responsible for pleasing the Gods?","audioId":"mc-pleasing-gods","options":["Vizier","Scribes","Nobles","Priests"],"correctIndex":3},{"question":"What could the gods do?","audioId":"mc-gods-could","options":["Build pyramids","Control the Nile River","Write hieroglyphics","Rule as pharaoh"],"correctIndex":1},{"question":"What percentage of their harvest did farmers pay in taxes?","audioId":"mc-farmers-taxes","options":["10%","30%","60%","80%"],"correctIndex":2},{"question":"Who could read and write in ancient Egypt?","audioId":"mc-read-write","options":["Farmers","Slaves","Scribes","Soldiers"],"correctIndex":2},{"question":"Where were pharaohs buried after death?","audioId":"mc-pharaohs-burial","options":["In the Nile","In pyramids","In temples","In the desert sand"],"correctIndex":1},{"question":"Who helped the Pharaoh run the government?","audioId":"mc-vizier","options":["Scribes","Vizier","Priests","Soldiers"],"correctIndex":1},{"question":"What did soldiers do during peacetime?","audioId":"mc-soldiers-peacetime","options":["Fight in war","Supervised building projects","Collect taxes","Plead with the gods"],"correctIndex":1}],"matching":[{"leftItems":[{"text":"Vizier","audioId":"match-vizier"},{"text":"Scribes","audioId":"match-scribes"},{"text":"Priests","audioId":"match-priests"},{"text":"Slaves","audioId":"match-slaves"},{"text":"Farmers","audioId":"match-farmers"}],"rightItems":[{"text":"Helped the Pharaoh run the government","audioId":"match-desc-vizier"},{"text":"Kept records and helped manage the kingdom","audioId":"match-desc-scribes"},{"text":"Responsible for pleasing the Gods","audioId":"match-desc-priests"},{"text":"Often prisoners of war","audioId":"match-desc-slaves"},{"text":"Paid up to 60% of harvest in taxes","audioId":"match-desc-farmers"}],"pairs":[[0,0],[1,1],[2,2],[3,3],[4,4]]}],"fillInTheBlank":[{"sentenceWithBlank":"Egyptian society was shaped like a ______.","answer":"Pyramid","audioId":"fill-pyramid"},{"sentenceWithBlank":"Pharaohs were buried in ______ with items for the afterlife.","answer":"pyramids","audioId":"fill-pyramids-burial"},{"sentenceWithBlank":"The ______ helped the Pharaoh run the government.","answer":"Vizier","audioId":"fill-vizier"},{"sentenceWithBlank":"Women were entitled to ______ of their husband's property.","answer":"one-third","audioId":"fill-one-third"},{"sentenceWithBlank":"Farmers paid up to ______% of their harvest in taxes.","answer":"60","audioId":"fill-sixty"},{"sentenceWithBlank":"Slaves were often ______ of war.","answer":"prisoners","audioId":"fill-prisoners"},{"sentenceWithBlank":"Higher up in the pyramid means more ______ and power.","answer":"wealth","audioId":"fill-wealth"}]},"audioPhrases":[{"audioId":"correct","text":"Correct! Well done!"},{"audioId":"try-again","text":"Not quite. Try again!"}]}</script>
+  <script>
+    (function () {
+      const audioEl = document.getElementById('audio-el');
+      let content = null;
+      let currentSectionId = null;
+      let currentTestType = null;
+      let mcIndex = 0;
+      let fillIndex = 0;
+      let testScore = { correct: 0, total: 0 };
+
+      function playAudio(audioId) {
+        if (!audioId) return;
+        const src = `audio/${audioId}.mp3`;
+        audioEl.src = src;
+        audioEl.play().catch(function () {});
+        document.querySelectorAll('.speak.playing').forEach(function (el) { el.classList.remove('playing'); });
+        const target = document.querySelector('[data-audio-id="' + audioId + '"]');
+        if (target) target.classList.add('playing');
+        audioEl.onended = function () {
+          if (target) target.classList.remove('playing');
+        };
+      }
+
+      function setMode(mode) {
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+        });
+        document.getElementById('learning-panel').classList.toggle('visible', mode === 'learning');
+        document.getElementById('testing-panel').classList.toggle('visible', mode === 'testing');
+        if (mode === 'testing' && currentTestType) renderTest(currentTestType);
+      }
+
+      function renderSections() {
+        const list = document.getElementById('section-list');
+        list.innerHTML = '';
+        (content.sections || []).forEach(function (section) {
+          const btn = document.createElement('button');
+          btn.className = 'section-btn' + (currentSectionId === section.id ? ' active' : '');
+          btn.textContent = section.title;
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            currentSectionId = section.id;
+            renderSection(section);
+            list.querySelectorAll('.section-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderSection(section) {
+        const panel = document.getElementById('section-content');
+        let html = '<h2>' + escapeHtml(section.title) + '</h2>';
+        if (section.image) {
+          html += '<img class="section-image" src="' + escapeHtml(section.image) + '" alt="' + escapeHtml(section.title) + '" loading="lazy" onerror="this.setAttribute(\'data-failed\',\'1\')">';
+        }
+        html += '<div class="learn-blocks">';
+        (section.items || []).forEach(function (item) {
+          html += '<div class="learn-block">';
+          html += '<span class="speak" data-audio-id="' + escapeHtml(item.audioId) + '" role="button" tabindex="0">' + escapeHtml(item.text) + '</span>';
+          html += '</div>';
+        });
+        html += '</div>';
+        panel.innerHTML = html;
+        panel.querySelectorAll('.speak').forEach(function (el) {
+          el.addEventListener('click', function () { playAudio(el.getAttribute('data-audio-id')); });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playAudio(el.getAttribute('data-audio-id')); }
+          });
+        });
+      }
+
+      function escapeHtml(s) {
+        if (!s) return '';
+        const div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+      }
+
+      function renderTest(type) {
+        currentTestType = type;
+        document.querySelectorAll('.test-type-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-type') === type);
+        });
+        const area = document.getElementById('test-area');
+        if (type === 'multipleChoice') {
+          mcIndex = 0;
+          testScore = { correct: 0, total: 0 };
+          renderMC();
+        } else if (type === 'matching') {
+          renderMatching();
+        } else if (type === 'fillInTheBlank') {
+          fillIndex = 0;
+          testScore = { correct: 0, total: 0 };
+          renderFill();
+        }
+      }
+
+      function renderMC() {
+        const tests = content.tests.multipleChoice || [];
+        if (tests.length === 0) {
+          document.getElementById('test-area').innerHTML = '<p>No multiple choice questions.</p>';
+          return;
+        }
+        const q = tests[mcIndex];
+        let html = '<div class="mc-question">';
+        html += '<span class="speak" data-audio-id="' + escapeHtml(q.audioId) + '" role="button" tabindex="0">' + escapeHtml(q.question) + '</span>';
+        html += '</div><div class="mc-options" id="mc-options">';
+        q.options.forEach(function (opt, i) {
+          html += '<button type="button" class="mc-option" data-index="' + i + '">' + escapeHtml(opt) + '</button>';
+        });
+        html += '</div><div id="mc-feedback" class="hidden"></div>';
+        html += '<div class="test-nav"><span class="score-display" id="mc-score"></span>';
+        html += '<button type="button" class="next-btn hidden" id="mc-next">Next</button></div>';
+        document.getElementById('test-area').innerHTML = html;
+        const opts = document.getElementById('mc-options');
+        const feedback = document.getElementById('mc-feedback');
+        const nextBtn = document.getElementById('mc-next');
+        const scoreEl = document.getElementById('mc-score');
+        document.querySelector('.mc-question .speak').addEventListener('click', function () {
+          playAudio(q.audioId);
+        });
+        opts.querySelectorAll('.mc-option').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (opts.classList.contains('disabled')) return;
+            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            const correct = idx === q.correctIndex;
+            testScore.total += 1;
+            if (correct) testScore.correct += 1;
+            opts.querySelectorAll('.mc-option').forEach(function (b) {
+              b.classList.add('disabled');
+              const i = parseInt(b.getAttribute('data-index'), 10);
+              if (i === q.correctIndex) b.classList.add('correct');
+              else if (i === idx && !correct) b.classList.add('wrong');
+            });
+            feedback.className = 'feedback ' + (correct ? 'correct' : 'wrong');
+            feedback.textContent = correct ? 'Correct! Well done!' : 'Not quite. Try again!';
+            feedback.classList.remove('hidden');
+            playAudio(correct ? 'correct' : 'try-again');
+            nextBtn.classList.remove('hidden');
+            scoreEl.textContent = 'Score: ' + testScore.correct + ' / ' + testScore.total;
+          });
+        });
+        nextBtn.addEventListener('click', function () {
+          mcIndex = (mcIndex + 1) % tests.length;
+          renderMC();
+        });
+        scoreEl.textContent = 'Score: ' + testScore.correct + ' / ' + testScore.total;
+      }
+
+      function renderMatching() {
+        const match = (content.tests.matching || [])[0];
+        if (!match) {
+          document.getElementById('test-area').innerHTML = '<p>No matching exercise.</p>';
+          return;
+        }
+        const left = match.leftItems || [];
+        const right = match.rightItems || [];
+        const pairs = match.pairs || [];
+        let html = '<div class="matching-grid"><div class="match-column"><h3>Match the term</h3>';
+        left.forEach(function (item, i) {
+          html += '<div class="match-item">';
+          html += '<span class="speak" data-audio-id="' + escapeHtml(item.audioId) + '" role="button" tabindex="0">' + escapeHtml(item.text) + '</span>';
+          html += '<select data-left="' + i + '"><option value="">-- choose --</option>';
+          right.forEach(function (_, j) {
+            html += '<option value="' + j + '">' + escapeHtml(right[j].text) + '</option>';
+          });
+          html += '</select></div>';
+        });
+        html += '</div><div class="match-column"></div><div class="match-column"><h3>To the description</h3>';
+        right.forEach(function (item) {
+          html += '<div class="match-item"><span class="speak" data-audio-id="' + escapeHtml(item.audioId) + '">' + escapeHtml(item.text) + '</span></div>';
+        });
+        html += '</div></div>';
+        html += '<button type="button" class="submit-btn" id="match-submit">Check Answers</button>';
+        html += '<div id="match-feedback" class="hidden feedback"></div>';
+        document.getElementById('test-area').innerHTML = html;
+        document.querySelectorAll('.match-item .speak').forEach(function (el) {
+          el.addEventListener('click', function () { playAudio(el.getAttribute('data-audio-id')); });
+        });
+        document.getElementById('match-submit').addEventListener('click', function () {
+          const selects = document.querySelectorAll('.matching-grid select[data-left]');
+          let correct = 0;
+          const expected = {};
+          pairs.forEach(function (pair) { expected[pair[0]] = pair[1]; });
+          selects.forEach(function (sel) {
+            const leftIdx = parseInt(sel.getAttribute('data-left'), 10);
+            const rightIdx = parseInt(sel.value, 10);
+            if (expected[leftIdx] === rightIdx) correct += 1;
+          });
+          const total = left.length;
+          const feedback = document.getElementById('match-feedback');
+          feedback.className = 'feedback ' + (correct === total ? 'correct' : 'wrong');
+          feedback.textContent = 'You got ' + correct + ' out of ' + total + ' correct!';
+          feedback.classList.remove('hidden');
+          playAudio(correct === total ? 'correct' : 'try-again');
+        });
+      }
+
+      function renderFill() {
+        const tests = content.tests.fillInTheBlank || [];
+        if (tests.length === 0) {
+          document.getElementById('test-area').innerHTML = '<p>No fill-in-the-blank questions.</p>';
+          return;
+        }
+        const q = tests[fillIndex];
+        const sentence = q.sentenceWithBlank.replace('______', '___');
+        let html = '<div class="fill-sentence">';
+        html += '<span class="speak" data-audio-id="' + escapeHtml(q.audioId) + '" role="button" tabindex="0">' + escapeHtml(sentence) + '</span>';
+        html += '</div>';
+        html += '<label>Your answer: <input type="text" class="fill-input" id="fill-answer" placeholder="type here"></label>';
+        html += '<div id="fill-feedback" class="fill-feedback hidden"></div>';
+        html += '<div class="test-nav"><span class="score-display" id="fill-score">Score: ' + testScore.correct + ' / ' + testScore.total + '</span>';
+        html += '<button type="button" class="submit-btn" id="fill-submit">Check</button>';
+        html += '<button type="button" class="next-btn hidden" id="fill-next">Next</button></div>';
+        document.getElementById('test-area').innerHTML = html;
+        document.querySelector('.fill-sentence .speak').addEventListener('click', function () { playAudio(q.audioId); });
+        const input = document.getElementById('fill-answer');
+        const feedback = document.getElementById('fill-feedback');
+        const nextBtn = document.getElementById('fill-next');
+        const scoreEl = document.getElementById('fill-score');
+        function normalize(s) {
+          return (s || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/-/g, ' ');
+        }
+        const expected = normalize(q.answer);
+        document.getElementById('fill-submit').addEventListener('click', function () {
+          const user = normalize(input.value);
+          testScore.total += 1;
+          const correct = user === expected;
+          if (correct) testScore.correct += 1;
+          feedback.className = 'feedback fill-feedback ' + (correct ? 'correct' : 'wrong');
+          feedback.textContent = correct ? 'Correct! Well done!' : 'Not quite. The answer was: ' + q.answer;
+          feedback.classList.remove('hidden');
+          playAudio(correct ? 'correct' : 'try-again');
+          document.getElementById('fill-submit').classList.add('hidden');
+          nextBtn.classList.remove('hidden');
+          scoreEl.textContent = 'Score: ' + testScore.correct + ' / ' + testScore.total;
+        });
+        nextBtn.addEventListener('click', function () {
+          fillIndex = (fillIndex + 1) % tests.length;
+          renderFill();
+        });
+      }
+
+      function init(data) {
+        content = data;
+        currentSectionId = (content.sections && content.sections[0] && content.sections[0].id) || null;
+        renderSections();
+        if (currentSectionId) {
+          const section = content.sections.find(function (s) { return s.id === currentSectionId; });
+          if (section) renderSection(section);
+        }
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+        });
+        document.querySelectorAll('.test-type-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { renderTest(btn.getAttribute('data-type')); });
+        });
+      }
+
+      var dataEl = document.getElementById('tutorial-content');
+      init(JSON.parse(dataEl.textContent));
+    })();
+  </script>
+</body>
+</html>
